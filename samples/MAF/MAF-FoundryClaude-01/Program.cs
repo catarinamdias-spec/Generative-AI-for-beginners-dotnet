@@ -10,7 +10,7 @@ using Microsoft.Extensions.Configuration;
 var config = new ConfigurationBuilder().AddUserSecrets<Program>().Build();
 var endpointClaude = config["endpointClaude"] ?? throw new InvalidOperationException("Missing 'endpointClaude' configuration");
 var apiKey = config["apikey"] ?? throw new InvalidOperationException("Missing 'apikey' configuration");
-var deploymentName = config["deploymentName"] ?? "claude-haiku-4-5";
+var deploymentName = config["deploymentName"] ?? "claude-opus-4-8";
 
 Console.WriteLine("=".PadRight(60, '='));
 Console.WriteLine("MAF with Claude via Microsoft Foundry");

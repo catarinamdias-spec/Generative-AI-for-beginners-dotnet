@@ -14,7 +14,7 @@ builder.Services.AddRazorComponents()
 var config = builder.Configuration;
 var endpointClaude = config["endpointClaude"] ?? throw new InvalidOperationException("Missing 'endpointClaude' configuration");
 var apiKey = config["apikey"] ?? throw new InvalidOperationException("Missing 'apikey' configuration");
-var deploymentName = config["deploymentName"] ?? "claude-haiku-4-5";
+var deploymentName = config["deploymentName"] ?? "claude-opus-4-8";
 
 // Register IChatClient with Claude integration using elbruno.Extensions.AI.Claude
 builder.Services.AddSingleton<IChatClient>(_ =>

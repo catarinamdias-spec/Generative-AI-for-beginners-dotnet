@@ -14,7 +14,7 @@ string SavedThreadFilePath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory,
 var config = new ConfigurationBuilder().AddUserSecrets<Program>().Build();
 var endpointClaude = config["endpointClaude"] ?? throw new InvalidOperationException("Missing 'endpointClaude' configuration");
 var apiKey = config["apikey"] ?? throw new InvalidOperationException("Missing 'apikey' configuration");
-var deploymentName = config["deploymentName"] ?? "claude-haiku-4-5";
+var deploymentName = config["deploymentName"] ?? "claude-opus-4-8";
 
 // Create IChatClient using elbruno.Extensions.AI.Claude package
 IChatClient client = new AzureClaudeClient(
