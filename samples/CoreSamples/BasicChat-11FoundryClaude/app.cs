@@ -101,7 +101,7 @@ public class ClaudeToOpenAIMessageHandler : DelegatingHandler
     private const string ClaudeEventTypeMessageStop = "message_stop";
     private const string OpenAIStreamDoneMarker = "[DONE]";
     private const int DefaultMaxTokens = 2048;
-    private const string DefaultModelName = "claude-haiku-4-5";
+    private const string DefaultModelName = "claude-opus-4-8";
 
     // Deployment URL patterns to detect Claude requests
     private static readonly string[] ClaudeDeploymentPatterns = {
@@ -122,7 +122,7 @@ public class ClaudeToOpenAIMessageHandler : DelegatingHandler
     public required string ApiKey { get; set; }
 
     /// <summary>
-    /// Gets or sets the Claude model name (e.g., "claude-haiku-4-5", "claude-sonnet-4-5").
+    /// Gets or sets the Claude model name (e.g., "claude-opus-4-8", "claude-sonnet-4-6").
     /// </summary>
     public required string Model { get; set; }
 
@@ -257,10 +257,7 @@ public class ClaudeToOpenAIMessageHandler : DelegatingHandler
             claudeBody["system"] = systemMessage;
         }
 
-        if (openAIJson["temperature"] != null)
-        {
-            claudeBody["temperature"] = openAIJson["temperature"]!.GetValue<double>();
-        }
+        // Note: temperature/top_p/top_k are not forwarded — Opus 4.8 does not accept sampling parameters.
 
         // Claude thinking parameter (disabled by default)
         claudeBody["thinking"] = new JsonObject { ["type"] = "disabled" };
